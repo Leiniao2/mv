@@ -47,6 +47,12 @@ description: 把用户自己有版权的歌曲（wav/mp3）做成带歌词字幕
 - `python scripts/thumbs.py list.txt sheet` 生成联系表（每段 4 帧 + 时长），**逐张用 Read 看完再定镜头和入点**；入点按 4 帧所在的 12.5/37.5/62.5/87.5% 位置推算。
 - 有用的搜索词经验：`ballerina / ballet studio / pointe shoes / ballerina stage spotlight / rococo / aristocrat / period costume dance / masquerade ball / red velvet curtain / opera house / candle flame dark / chandelier crystal / window curtain wind / building demolition / abandoned building / old wall clock / tape recorder / sunset window`。同一拍摄者的系列素材（相邻 id，如 6718794–6719122 的时代服装宴会）风格统一，很好用。
 
+### 非 Pexels 素材（用户自带 / 指定来源的视频）
+- 用户明确要求用某位艺人的画面时，Pexels 没有；可用 `yt-dlp -f "bv*[height<=1080][ext=mp4]/bv*[height<=1080]/bv*" -o taylor/<name>.mp4` 下官方 MV（先 `--flat-playlist --print` 查 id、`-F` 看最高分辨率，2010 年前的老 MV 常只有 480p 不能用）。要向用户说明版权风险（仅供个人欣赏、上传会被认领）。
+- `scripts/edit.py` 支持 `ts_<name>` 素材 id（文件 `taylor/<name>.mp4`）和按 id 的 `PRE` 前置滤镜；2.35:1 的 MV 用 `ffmpeg -vf cropdetect` 查黑边后写 `PRE["ts_x"] = "crop=1920:816:0:132"`。durations.json 里要补 `ts_` 条目。
+- 审片：`scripts/ts_sheets.py <name> <步长秒>` 出整支抽帧表；选定区间后 `scripts/ts_strip.py <name> [pre=crop=…] 60-69 80-89` 出 1 秒步长条，**官方 MV 平均 2–3 秒一剪**，入点必须按 1 秒条确认，否则会切进别的场景（Mine 60 秒那次就落到海滩）。
+- `scripts/review_sheets.py` 出全片每镜中间帧表，`--final` 从成片抽每句歌词起点后 0.6 秒。
+
 ### 5. 剪辑（scripts/edit.py）
 - 镜头表 `S = [(起始秒, Pexels id, 入点秒, 调色), ...]`，最后一项可用 `"BLACK"`。每个镜头持续到下一项起点。切点 ≈ 该句人声起点前 0.1–0.15 秒。
 - 每段单独渲染成 1920x1080/30fps：`setpts`（素材不够长就自动放慢）→ `scale` 铺满并居中裁切 → 调色 → `tpad` 防短。帧数按 `round(t*30)` 差值计算，保证总帧数 = 歌曲时长×30（脚本最后会打印核对）。
@@ -60,6 +66,7 @@ description: 把用户自己有版权的歌曲（wav/mp3）做成带歌词字幕
 
 ### 7. 检查与交付
 - 全片每个镜头抽中间帧拼成联系表（参考成片做法），检查构图、调色、有无不合适的画面（裸露、现代穿帮、错误文字等）。
+- 再把 `video_raw.mp4` 按 0.5 秒抽帧（192x108，10 列）扫一遍全片：Pexels 素材常是多段拼接或有路人入画，中间帧看不出（《声声慢》里写字素材 4.35s 后切到老人脸，只闪 0.2 秒就被用户抓到）。
 - 成片抽 8–10 帧核对歌词与画面同步。
 - 写 `素材来源.txt` 列出所有 Pexels 链接。
 - 回复用户：成片路径、时长、结构概述、哪些歌词换了意象、需要用户知道的取舍。
