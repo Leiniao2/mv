@@ -6,3 +6,11 @@ __pycache__/
 *.wav
 *.mp3
 pexels/
+# 工作目录中的中间产物与大图
+*/seg/
+*/comp/
+*/thumbs/
+*/photos/
+*/pthumbs/
+shengshengman/*.jpg
+shengshengman/_seg.wav

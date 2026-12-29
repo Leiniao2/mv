@@ -1,0 +1,8 @@
+dl.sh: line 4: 47472 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 27861373/12246706_1920_1080_30fps.mp4
+dl.sh: line 4: 47696 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 30892739/13207968_1920_1080_24fps.mp4
+dl.sh: line 4: 48786 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 5571565/5571565-hd_1920_1080_24fps.mp4
+dl.sh: line 4: 50055 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 14019782/14019782-hd_1920_1080_30fps.mp4

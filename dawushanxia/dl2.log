@@ -1,0 +1,33 @@
+dl.sh: line 4: 44167 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 854691/854691-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 44170 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 4165965/4165965-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 44176 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 5623800/5623800-hd_1920_1080_24fps.mp4
+dl.sh: line 4: 44181 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+dl.sh: line 4: 44183 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+dl.sh: line 4: 44180 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 5535406/5535406-hd_1920_1080_30fps.mp4
+FAIL 10978948/10978948-hd_1920_1080_30fps.mp4
+FAIL 11514996/11514996-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 44185 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 6554123/6554123-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 44172 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 5692323/5692323-hd_1920_1080_30fps.mp4
+FAIL 39209604/16684665_1920_1080_25fps.mp4
+dl.sh: line 4: 44421 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 29792712/12800451_1920_1080_60fps.mp4
+dl.sh: line 4: 44409 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 10322912/10322912-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 44428 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 34861595/14774015_1920_1080_30fps.mp4
+dl.sh: line 4: 46353 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 4334538/4334538-uhd_2560_1440_24fps.mp4
+dl.sh: line 4: 48455 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 7700778/7700778-hd_1920_1080_30fps.mp4
+dl.sh: line 4: 48936 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 29694807/12770214_1920_1080_30fps.mp4
+dl.sh: line 4: 44398 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 33237395/14161951_1920_1080_60fps.mp4
+dl.sh: line 4: 47129 Terminated: 15          curl -s -f -A "Mozilla/5.0" -o "pexels/$id.mp4" "https://videos.pexels.com/video-files/$p"
+FAIL 30199202/12948610_1920_1080_30fps.mp4
