@@ -12,8 +12,8 @@ description: 把用户自己有版权的歌曲（wav/mp3）做成带歌词字幕
 - **素材只用 Pexels 实拍**（Pexels License：免费商用、无需署名）。以实拍视频为主，**Pexels 实拍照片配缓慢推拉也可以当视频用**（视频库找不到的意象，如汉服背影、木格窗、酒器）。**不要用 AI 生成图或 AI 生成视频**，除非用户明确要求。
 - **不加胶片颗粒/噪点**，不要把黑位抬高导致画面发灰；画面要清晰。避免浅景深、虚焦的镜头放在开头。
 - 歌词里的具体物件找不到贴切素材时，**不要硬凑**（例如"糖船"找成天空中的金色帆船雕塑被否掉），改为表现这句的情绪（"怠倦" → 慵懒摇扇的古装贵妇）。
-- **人物只用不对视镜头的段落**（侧脸、低头、背影、远景、手部、剪影），不要正脸看镜头的片段；**画面里不能有非亚洲人**。选一两位人物作贯穿全片的主角，同一条素材拆成两三段在不同位置复用，比每句换人自然。
-- 古风题材不能出现现代玻璃窗、汽车、游客人群、现代建筑与服饰；联系表看不出的穿帮要抽每个镜头的大图复查。
+- **人物只用不对视镜头的段落**（侧脸、低头、背影、远景、手部、剪影），不要正脸看镜头的片段；**画面里不能有非亚洲人**。**全片只能有一位露脸的主角**，把这个人的几条素材拆成十几段贯穿全片；其他任何人物（别的汉服女子、照片里的背影/侧影、路人）都不能出现，主角之外只允许无人空镜和不露脸的手部镜头，素材里有人入画的几秒要掐掉。
+- 古风题材不能出现现代玻璃窗、汽车、游客人群、现代建筑与服饰；也不要用一眼能认出的明清皇家园林/宫殿（颐和园、故宫、天坛），时代与宋词不合，园林空镜用江南粉墙黛瓦、长廊水榭。联系表看不出的穿帮要抽每个镜头的大图复查。
 - 说酒不能出现茶壶茶具；说大雁必须是雁阵（V 字雁阵/鹅雁），不能用鹦鹉、椋鸟等杂鸟。画面不必句句对准歌词，情绪连贯和人物一致更重要。
 - 不复用其他歌曲项目里用过的素材；素材不必全部下载完再开工。
 - 署名格式按用户给的：`作词 X　作曲 X　演唱 X`，片头标题 + 署名，片尾再出一次。
@@ -40,7 +40,10 @@ description: 把用户自己有版权的歌曲（wav/mp3）做成带歌词字幕
   - javascript_tool 返回值约 1000 字截断、含查询串的 URL 会被拦 → 所以写进页面再读。
   - 页面导航后 `window` 变量会丢失。
   - curl 访问 pexels.com 网页会 403，但 `videos.pexels.com/video-files/<路径>` 可直接下载。
-- 挑候选写入列表文件，每行 `<id>/<文件名>.mp4`，然后 `xargs -P 12 -n 1 sh scripts/dl.sh < list.txt`。
+- 挑候选写入列表文件，每行 `<id>/<文件名>.mp4`，然后 `xargs -P 3 -n 1 sh scripts/dl.sh < list.txt`（**并发别超 4**，Pexels 单连接约 1.5 MB/s，几十路并发反而全部掉到 10 KB/s）。
+  - 下载要用 Bash 的 `run_in_background: true`，`nohup … &` 会在工具调用结束时被杀，留下残缺文件；dl.sh 已改为先下 `.part` 再改名，`verify.sh` 可按 Content-Length 校验。
+  - 候选多（>100 条）时先下 SD 预览审片：harvest 时同时取 `video_files` 里最小的 640 宽文件路径，下到 `pexels_sd/`，`SRC=pexels_sd python scripts/thumbs.py …` 出联系表，只对选中的镜头下 1080p（新式 id 的 SD/HD 文件 id 不同，不能从 HD 路径推算）。
+  - `python scripts/sources.py` 按 edit.py 镜头表生成 `素材来源.txt`。
 - `python scripts/thumbs.py list.txt sheet` 生成联系表（每段 4 帧 + 时长），**逐张用 Read 看完再定镜头和入点**；入点按 4 帧所在的 12.5/37.5/62.5/87.5% 位置推算。
 - 有用的搜索词经验：`ballerina / ballet studio / pointe shoes / ballerina stage spotlight / rococo / aristocrat / period costume dance / masquerade ball / red velvet curtain / opera house / candle flame dark / chandelier crystal / window curtain wind / building demolition / abandoned building / old wall clock / tape recorder / sunset window`。同一拍摄者的系列素材（相邻 id，如 6718794–6719122 的时代服装宴会）风格统一，很好用。
 
